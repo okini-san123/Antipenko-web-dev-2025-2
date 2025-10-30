@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Тестовая форма</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <input type="text" name="username" class="form-control" placeholder="Имя пользователя">
+        </div>
+        <div class="mb-3">
+            <input type="password" name="password" class="form-control" placeholder="Пароль">
+        </div>
+        <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+
+    {% if form_data %}
+        <div class="mt-4">
+            <h3>Отправленные данные:</h3>
+            <table class="table table-bordered">
+                {% for key, value in form_data.items() %}
+                    <tr>
+                        <th>{{ key }}</th>
+                        <td>{{ value }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

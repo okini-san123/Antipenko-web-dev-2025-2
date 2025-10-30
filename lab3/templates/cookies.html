@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Работа с Cookie</h2>
+    <div class="alert alert-{% if cookie_exists %}success{% else %}info{% endif %}">
+        {% if cookie_exists %}
+            Cookie 'flask_cookie' был удалён
+        {% else %}
+            Cookie 'flask_cookie' был установлен
+        {% endif %}
+    </div>
+    
+    <h3>Текущие Cookie:</h3>
+    {% if cookies %}
+        <table class="table table-bordered">
+            {% for key, value in cookies.items() %}
+                <tr>
+                    <th>{{ key }}</th>
+                    <td>{{ value }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Cookie не найдены</p>
+    {% endif %}
+{% endblock %}

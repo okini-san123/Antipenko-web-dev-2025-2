@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Форма входа</h2>
+<form method="POST">
+    <input type="hidden" name="next" value="{{ next or '' }}">
+    <div class="form-group">
+        <label>Логин:</label>
+        <input type="text" name="username" required class="form-control">
+    </div>
+    <div class="form-group">
+        <label>Пароль:</label>
+        <input type="password" name="password" required class="form-control">
+    </div>
+    <div class="form-check">
+        <input type="checkbox" name="remember" class="form-check-input">
+        <label class="form-check-label">Запомнить меня</label>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Войти</button>
+</form>
+{% endblock %}

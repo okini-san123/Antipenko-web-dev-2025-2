@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Параметры URL</h2>
+    
+    <div class="alert alert-info mb-4">
+        <ul class="mt-2">
+            <li><a href="/params?name=Sergey&age=20">/params?name=Sergey&age=20</a></li>
+        </ul>
+    </div>
+
+    {% if request.args %}
+        <h4>Полученные параметры:</h4>
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Параметр</th>
+                    <th>Значение</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for key, value in request.args.items() %}
+                    <tr>
+                        <td>{{ key }}</td>
+                        <td>{{ value }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-warning">
+            Нет параметров в URL. Добавьте параметры в адресную строку после знака вопроса (?).
+            <br>Пример: <code>/params?name=Sergey&age=20</code>
+        </div>
+    {% endif %}
+{% endblock %}

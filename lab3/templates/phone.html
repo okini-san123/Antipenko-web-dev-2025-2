@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Проверка номера телефона</h2>
+    
+    <form method="POST" class="mb-4">
+        <div class="mb-3">
+            <input type="text" 
+                   class="form-control {% if error %}is-invalid{% endif %}" 
+                   name="phone" 
+                   placeholder="Введите номер телефона"
+                   value="{{ phone_value }}">
+            
+            {% if error == 'invalid_chars' %}
+                <div class="invalid-feedback">
+                    Недопустимые символы в номере телефона
+                </div>
+            {% elif error == 'invalid_length' %}
+                <div class="invalid-feedback">
+                    Неправильное количество цифр
+                </div>
+            {% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary">Проверить</button>
+    </form>
+
+    {% if formatted_phone %}
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Отформатированный номер:</h5>
+                <p class="card-text display-6">{{ formatted_phone }}</p>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

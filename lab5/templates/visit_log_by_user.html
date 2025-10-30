@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Отчёт по посещениям пользователей</h2>
+    <a href="{{ url_for('visit_log.index') }}" class="btn btn-secondary mb-2">Назад</a>
+    <a href="{{ url_for('visit_log.export_by_user') }}" class="btn btn-success mb-2">Экспорт в CSV</a>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Пользователь</th>
+                    <th>Количество посещений</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user_id, count in stats %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>
+                        {% if user_id %}
+                            {{ get_user_fio(users.get(user_id)) }}
+                        {% else %}
+                            Неаутентифицированный пользователь
+                        {% endif %}
+                    </td>
+                    <td>{{ count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

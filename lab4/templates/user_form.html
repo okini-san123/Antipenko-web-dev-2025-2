@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% macro render_field(field, feedback_id) %}
+<div class="col-md-{% if field.name in ['login', 'password'] %}6{% else %}4{% endif %}">
+    <div class="form-group">
+        {{ field.label(class="form-label") }}
+        <div class="input-group has-validation">
+            {% set class = "form-control" %}
+            {% if field.errors %}
+                {% set class = class + " is-invalid" %}
+            {% endif %}
+            {{ field(class=class) }}
+            {% if field.errors %}
+                <div class="invalid-feedback">
+                    {{ field.errors[0] | replace(' | ', '<br>') | safe }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endmacro %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">{% if user %}Редактирование{% else %}Создание{% endif %} пользователя</h2>
+    
+    <form method="POST" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="row g-3">
+            {% if 'login' in form %}
+                {{ render_field(form.login, 'loginFeedback') }}
+            {% endif %}
+            {% if 'password' in form %}
+                {{ render_field(form.password, 'passwordFeedback') }}
+            {% endif %}
+            
+            {{ render_field(form.last_name, 'lastNameFeedback') }}
+            {{ render_field(form.first_name, 'firstNameFeedback') }}
+            {{ render_field(form.middle_name, 'middleNameFeedback') }}
+            {{ render_field(form.role_id, 'roleFeedback') }}
+            
+            <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-primary px-4">
+                    {% if user %}Сохранить{% else %}Создать{% endif %}
+                </button>
+                <a href="{{ url_for('users.index') }}" class="btn btn-secondary ms-2">Отмена</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
